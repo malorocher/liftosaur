@@ -1,0 +1,32 @@
+name: SideStore IPA
+
+on:
+  push:
+    branches: [sidestore]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sidestore-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: xcodebuild -version && pod --version
+      - run: npm ci
+      - run: npm run ios-sidestore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Liftosaur-ipa
+          path: output/Liftosaur.ipa
+          if-no-files-found: error
