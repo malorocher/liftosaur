@@ -45,6 +45,7 @@ reachable_iphone() {
     const phone = result.devices.find(
       (d) =>
         d.hardwareProperties?.deviceType === "iPhone" &&
+        d.hardwareProperties?.reality !== "simulated" &&
         d.connectionProperties?.pairingState === "paired" &&
         d.connectionProperties?.tunnelState !== "unavailable"
     );
