@@ -1,6 +1,6 @@
 import { ISubscription } from "../types";
 import { IIapActiveSubscription } from "./iapAdapter";
-import { Subscriptions_hasSubscription } from "./subscriptions";
+import { Subscriptions_hasPaidSubscription } from "./subscriptions";
 
 export type ISubscriptionPlanState =
   | "none"
@@ -69,7 +69,7 @@ export function SubscriptionPlan_derive(args: {
     };
   }
 
-  if (Subscriptions_hasSubscription(subscription)) {
+  if (Subscriptions_hasPaidSubscription(subscription)) {
     // On native the store status is authoritative, but `undefined` means it hasn't loaded yet (vs `[]` =
     // loaded, no active sub). Reporting "none" then would flash purchase/free UI to an existing subscriber —
     // and persist if getActiveSubscriptions() fails — so report "loading" until the store status arrives.
