@@ -1,6 +1,24 @@
 import Foundation
 import ActivityKit
 
+// SideStore re-signs the app under the installer's own team and renames the app group to
+// "group.com.liftosaur.workout.<team id>". The profile it embeds is the only place that name is readable.
+enum AppGroup {
+    private static let base = "group.com.liftosaur.workout"
+
+    static let identifier: String = {
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url),
+              let profile = String(data: data, encoding: .isoLatin1),
+              let match = profile.range(
+                of: "<string>" + NSRegularExpression.escapedPattern(for: base) + "[^<]*</string>",
+                options: .regularExpression
+              )
+        else { return base }
+        return String(profile[match].dropFirst("<string>".count).dropLast("</string>".count))
+    }()
+}
+
 enum SetCompletionState: String, Codable, Hashable {
     case incomplete = "not-finished"
     case successful = "success"

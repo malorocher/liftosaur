@@ -199,7 +199,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				3A3E3DCD30B14A6D00D8EA72 /* LiftosaurStickers.appex in Embed Foundation Extensions */,
 				3AACC5082FB2A15E001C68AA /* LiftosaurWorkoutWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
@@ -211,7 +210,6 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				3AACC5C72FB351D0001C68AA /* LiftosaurWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -744,8 +742,6 @@
 			);
 			dependencies = (
 				3AACC5072FB2A15E001C68AA /* PBXTargetDependency */,
-				3AACC5C52FB351D0001C68AA /* PBXTargetDependency */,
-				3A3E3DCC30B14A6D00D8EA72 /* PBXTargetDependency */,
 			);
 			name = Liftosaur;
 			packageProductDependencies = (
