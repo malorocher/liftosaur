@@ -22,6 +22,8 @@ export RCT_USE_PREBUILT_RNCORE=1 RCT_NEW_ARCH_ENABLED=1 USE_FRAMEWORKS=static NO
 # shellcheck source=/dev/null
 [ -f "$CONFIG" ] && . "$CONFIG"
 : "${LFT_TEAM_ID:?Set LFT_TEAM_ID in $CONFIG}"
+# Read by babel.config.js. Empty until scripts/deploy-coach.sh has run, and the app then contacts no coach server.
+export LFT_COACH_URL="${LFT_COACH_URL:-}" LFT_COACH_KEY="${LFT_COACH_KEY:-}"
 
 mkdir -p "$STATE"
 cd "$ROOT"

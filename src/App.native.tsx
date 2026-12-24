@@ -168,6 +168,7 @@ import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-c
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import { reducerWrapper, defaultOnActions, getInitialState, getIdbKey, IAction } from "./ducks/reducer";
+import { Thunk_coachExchange } from "./ducks/coachThunks";
 import { useThunkReducer } from "./utils/useThunkReducer";
 import { AppEnv_build } from "./utils/appEnv";
 import {
@@ -306,6 +307,7 @@ export function AppRoot(props: { initialState: IState; env: IEnv }): React.JSX.E
 
   useEffect(() => {
     dispatch(Thunk_syncOnBoot());
+    dispatch(Thunk_coachExchange());
     dispatch(Thunk_fetchInitial());
     dispatch(Thunk_syncHealthKit());
     const userId = stateRef.current.user?.id || stateRef.current.storage.tempUserId;
@@ -493,7 +495,7 @@ export function AppRoot(props: { initialState: IState; env: IEnv }): React.JSX.E
       if (next === "active") {
         dispatch(Thunk_postevent("wake"));
         env.queue.clearStaleOperations();
-        dispatch(Thunk_sync2({ force: true }));
+        dispatch(Thunk_sync2({ force: true, cb: () => dispatch(Thunk_coachExchange()) }));
         env.push?.setIdentity(PushRegistration_identityOf(stateRef.current));
         dispatch(Thunk_syncHealthKit());
         // JS is suspended while backgrounded, so a set timer can overrun its target unprocessed. On wake,

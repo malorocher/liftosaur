@@ -8,6 +8,8 @@
 const BUILD_FLAGS = {
   __PERF__: process.env.PERF === "1",
   __LOCAL_ASSETS__: process.env.LOCAL_ASSETS === "1",
+  __COACH_URL__: process.env.LFT_COACH_URL || "",
+  __COACH_KEY__: process.env.LFT_COACH_KEY || "",
 };
 
 function buildFlagsCacheKey() {
@@ -25,7 +27,7 @@ function inlineBuildFlags({ types: t }) {
         // skip key/property positions
         if (path.parentPath.isMemberExpression() && path.parent.property === path.node) return;
         if (path.parentPath.isObjectProperty() && path.parent.key === path.node && !path.parent.computed) return;
-        path.replaceWith(t.booleanLiteral(BUILD_FLAGS[name]));
+        path.replaceWith(t.valueToNode(BUILD_FLAGS[name]));
       },
     },
   };
