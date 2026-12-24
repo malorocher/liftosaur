@@ -10,7 +10,13 @@ import { Thunk_postevent } from "../ducks/thunks";
 import { Platform } from "react-native";
 import { ThanksgivingPromo_isEligible } from "../models/thanksgivingPromo";
 
-export function Subscriptions_hasSubscription(subscription: ISubscription): boolean {
+// This fork unlocks the in-app premium features for everyone; the name stays so upstream merges apply cleanly.
+// Whatever the official server gates or bills must use Subscriptions_hasPaidSubscription.
+export function Subscriptions_hasSubscription(_subscription: ISubscription): boolean {
+  return true;
+}
+
+export function Subscriptions_hasPaidSubscription(subscription: ISubscription): boolean {
   if (subscription.key && subscription.key !== "unclaimed") {
     return true;
   }

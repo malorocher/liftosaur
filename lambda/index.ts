@@ -4727,7 +4727,7 @@ export const statsLambdaHandler = (diBuilder: () => IDI): ((event: {}) => Promis
         const userSubscriptions = user?.storage?.subscription;
         const isSubscribed =
           userSubscriptions != null
-            ? ClientSubscription.Subscriptions_hasSubscription(userSubscriptions)
+            ? ClientSubscription.Subscriptions_hasPaidSubscription(userSubscriptions)
             : summary.hasSubscriptions;
         return {
           userId: summary.userId,
