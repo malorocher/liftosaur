@@ -1,6 +1,10 @@
 import Foundation
 import ActivityKit
 
+enum AppGroup {
+    static let identifier = "group.com.malorocher.liftosaur"
+}
+
 enum SetCompletionState: String, Codable, Hashable {
     case incomplete = "not-finished"
     case successful = "success"
