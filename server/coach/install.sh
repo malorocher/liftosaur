@@ -51,7 +51,7 @@ systemctl restart liftosaur-coach
 if [ "$MODE" = caddy ]; then
   apt-get install -y -q caddy </dev/null
   mkdir -p /etc/caddy/conf.d
-  printf '%s {\n\treverse_proxy 127.0.0.1:8787\n}\n' "$DOMAIN" >/etc/caddy/conf.d/liftosaur-coach.caddy
+  printf '%s {\n\treverse_proxy 127.0.0.1:3000\n}\n' "$DOMAIN" >/etc/caddy/conf.d/liftosaur-coach.caddy
   grep -qxF 'import /etc/caddy/conf.d/*.caddy' /etc/caddy/Caddyfile ||
     printf '\nimport /etc/caddy/conf.d/*.caddy\n' >>/etc/caddy/Caddyfile
   systemctl reload-or-restart caddy

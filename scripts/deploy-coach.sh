@@ -2,7 +2,7 @@
 # Installs or updates the coach server on a Debian/Ubuntu machine, then points the next iPhone build at it.
 # Usage: scripts/deploy-coach.sh <user@host> <domain> [caddy|proxy]
 #   caddy: this machine gets the HTTPS certificate itself, with ports 80 and 443 open to the internet.
-#   proxy: HTTPS is handled in front of the machine, which receives plain HTTP on port 8787.
+#   proxy: HTTPS is handled in front of the machine, which receives plain HTTP on port 3000.
 set -euo pipefail
 
 TARGET="${1:?Usage: scripts/deploy-coach.sh <user@host> <domain> [caddy|proxy]}"
@@ -44,7 +44,7 @@ REMOTE_DIR="$(ssh "$TARGET" 'mktemp -d')"
 COPYFILE_DISABLE=1 tar -C "$ROOT/build/coach" -czf - . | ssh "$TARGET" "tar -xzf - -C '$REMOTE_DIR'"
 scp -q "$ROOT/server/coach/install.sh" "$TARGET:$REMOTE_DIR/install.sh"
 # The keys go through stdin, so they never show in the machine's process list.
-printf 'COACH_APP_KEY=%s\nCOACH_MCP_KEY=%s\nHOST=%s\nPORT=8787\n' "$LFT_COACH_KEY" "$LFT_COACH_MCP_KEY" "$BIND" |
+printf 'COACH_APP_KEY=%s\nCOACH_MCP_KEY=%s\nHOST=%s\nPORT=3000\n' "$LFT_COACH_KEY" "$LFT_COACH_MCP_KEY" "$BIND" |
   ssh "$TARGET" "sudo bash '$REMOTE_DIR/install.sh' '$REMOTE_DIR' '$DOMAIN' '$MODE'; status=\$?; rm -rf '$REMOTE_DIR'; exit \$status"
 
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do

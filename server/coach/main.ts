@@ -2,7 +2,7 @@ import * as path from "path";
 import { CoachServer_create } from "./coachServer";
 import { CoachFileStore } from "./coachStore";
 
-const port = Number(process.env.PORT ?? 8787);
+const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? "127.0.0.1";
 const dataDir = process.env.STATE_DIRECTORY ?? path.join(process.cwd(), "data");
 
